@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent ROI Calculator | Calculate Your Automation Savings</title>
+    <meta name="description" content="Free AI Agent ROI Calculator. Estimate how much time and money you can save by deploying AI agents for your repetitive tasks. Built by SureThing.">
+    <meta property="og:title" content="AI Agent ROI Calculator — How Much Is Your Time Worth?">
+    <meta property="og:description" content="Calculate the ROI of deploying AI agents for your business. Free interactive tool by SureThing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://celineycn.github.io/ai-agent-roi-calculator">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Agent ROI Calculator">
+    <meta name="twitter:description" content="How much could AI agents save you? Find out in 30 seconds.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --surface-hover: #1a1a24;
+            --border: #2a2a3a;
+            --text: #e4e4ed;
+            --text-muted: #8888a0;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --accent-glow: rgba(108, 92, 231, 0.15);
+            --green: #00d2a0;
+            --green-glow: rgba(0, 210, 160, 0.15);
+            --orange: #ffa94d;
+            --red: #ff6b6b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            margin-bottom: 24px;
+        }
+        .input-group:last-child { margin-bottom: 0; }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .input-group .hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 2px solid var(--accent-light);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 2px solid var(--accent-light);
+        }
+        .value-display {
+            min-width: 80px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-light);
+            font-variant-numeric: tabular-nums;
+        }
+        .results {
+            background: linear-gradient(135deg, var(--surface) 0%, #151520 100%);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+        .result-item {
+            text-align: center;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .result-value {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .result-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .green { color: var(--green); }
+        .orange { color: var(--orange); }
+        .accent { color: var(--accent-light); }
+        .roi-bar-container {
+            background: var(--border);
+            border-radius: 8px;
+            height: 32px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        .roi-bar {
+            height: 100%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--green) 100%);
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            min-width: 60px;
+        }
+        .roi-label {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .insight-box {
+            background: var(--green-glow);
+            border: 1px solid rgba(0, 210, 160, 0.2);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        .insight-box strong { color: var(--green); }
+        .cta-section {
+            text-align: center;
+            margin-top: 48px;
+            padding: 40px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .cta-section h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        .cta-section p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .cta-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--accent-light); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media (max-width: 480px) {
+            .container { padding: 24px 16px; }
+            .card { padding: 20px; }
+            .results-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .result-value { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Free Tool</div>
+            <h1>AI Agent ROI Calculator</h1>
+            <p class="subtitle">Find out how much time and money AI agents could save your business. Takes 30 seconds.</p>
+        </header>
+
+        <div class="card">
+            <div class="card-title">Your Current Workflow</div>
+
+            <div class="input-group">
+                <label>Hours spent on repetitive tasks per week</label>
+                <div class="hint">Email, scheduling, data entry, reporting, follow-ups, etc.</div>
+                <div class="input-row">
+                    <input type="range" id="hours" min="1" max="60" value="15" oninput="calculate()">
+                    <span class="value-display" id="hours-val">15h</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Your effective hourly rate ($)</label>
+                <div class="hint">Salary ÷ 2,080 hours/year, or your freelance rate</div>
+                <div class="input-row">
+                    <input type="range" id="rate" min="15" max="300" value="75" step="5" oninput="calculate()">
+                    <span class="value-display" id="rate-val">$75</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>AI agent monthly cost ($)</label>
+                <div class="hint">Typical range: $20–$200/month for most AI agent platforms</div>
+                <div class="input-row">
+                    <input type="range" id="agent-cost" min="0" max="500" value="50" step="10" oninput="calculate()">
+                    <span class="value-display" id="agent-cost-val">$50</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Automation rate (%)</label>
+                <div class="hint">How much of that repetitive work can an AI agent handle?</div>
+                <div class="input-row">
+                    <input type="range" id="auto-rate" min="10" max="95" value="60" step="5" oninput="calculate()">
+                    <span class="value-display" id="auto-rate-val">60%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card results" id="results">
+            <div class="card-title">Your AI Agent ROI</div>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-value green" id="r-saved">$2,925</div>
+                    <div class="result-label">Monthly savings</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value accent" id="r-hours">36h</div>
+                    <div class="result-label">Hours freed / month</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value orange" id="r-roi">5,750%</div>
+                    <div class="result-label">Annual ROI</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="r-payback" style="color: var(--text);">0.7 days</div>
+                    <div class="result-label">Payback period</div>
+                </div>
+            </div>
+            <div class="roi-bar-container">
+                <div class="roi-bar" id="roi-bar" style="width: 80%;">5,750%</div>
+            </div>
+            <div class="roi-label">ROI scale (100% = break even)</div>
+            <div class="insight-box" id="insight">
+                Loading insight...
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Ready to reclaim your time?</h2>
+            <p>SureThing is an autonomous AI agent that connects to 1,000+ apps and works while you sleep.</p>
+            <a href="https://surething.io?utm_source=roi-calculator&utm_medium=tool&utm_campaign=side-biz" class="cta-btn" target="_blank" rel="noopener">Try SureThing Free →</a>
+        </div>
+
+        <footer>
+            Built with ❤️ by <a href="https://surething.io" target="_blank" rel="noopener">SureThing</a> — the autonomous AI agent
+        </footer>
+    </div>
+
+    <script>
+        function calculate() {
+            const hours = parseInt(document.getElementById('hours').value);
+            const rate = parseInt(document.getElementById('rate').value);
+            const agentCost = parseInt(document.getElementById('agent-cost').value);
+            const autoRate = parseInt(document.getElementById('auto-rate').value) / 100;
+
+            document.getElementById('hours-val').textContent = hours + 'h';
+            document.getElementById('rate-val').textContent = '$' + rate;
+            document.getElementById('agent-cost-val').textContent = '$' + agentCost;
+            document.getElementById('auto-rate-val').textContent = Math.round(autoRate * 100) + '%';
+
+            const weeklyHoursSaved = hours * autoRate;
+            const monthlyHoursSaved = weeklyHoursSaved * 4.33;
+            const monthlyValueSaved = monthlyHoursSaved * rate;
+            const netMonthlySavings = monthlyValueSaved - agentCost;
+            const annualSavings = netMonthlySavings * 12;
+            const annualCost = agentCost * 12;
+            const roi = annualCost > 0 ? (annualSavings / annualCost) * 100 : Infinity;
+            const paybackDays = monthlyValueSaved > 0 ? (agentCost / (monthlyValueSaved / 30)) : Infinity;
+
+            document.getElementById('r-saved').textContent = '$' + Math.round(netMonthlySavings).toLocaleString();
+            document.getElementById('r-hours').textContent = Math.round(monthlyHoursSaved) + 'h';
+
+            const roiText = roi > 9999 ? '9,999%+' : Math.round(roi).toLocaleString() + '%';
+            document.getElementById('r-roi').textContent = roiText;
+
+            let paybackText;
+            if (agentCost === 0) {
+                paybackText = 'Instant';
+            } else if (paybackDays < 1) {
+                paybackText = (paybackDays * 24).toFixed(0) + ' hours';
+            } else if (paybackDays < 30) {
+                paybackText = paybackDays.toFixed(1) + ' days';
+            } else {
+                paybackText = (paybackDays / 30).toFixed(1) + ' months';
+            }
+            document.getElementById('r-payback').textContent = paybackText;
+
+            const barWidth = Math.min(Math.max(roi / 50, 5), 100);
+            const bar = document.getElementById('roi-bar');
+            bar.style.width = barWidth + '%';
+            bar.textContent = roiText;
+
+            // Color the savings
+            const savedEl = document.getElementById('r-saved');
+            if (netMonthlySavings < 0) {
+                savedEl.className = 'result-value';
+                savedEl.style.color = 'var(--red)';
+            } else {
+                savedEl.className = 'result-value green';
+                savedEl.style.color = '';
+            }
+
+            // Insight
+            const insightEl = document.getElementById('insight');
+            const yearlyHoursSaved = monthlyHoursSaved * 12;
+            const weeksFree = (yearlyHoursSaved / 40).toFixed(1);
+
+            if (netMonthlySavings < 0) {
+                insightEl.innerHTML = '⚠️ At current settings, the agent cost exceeds savings. Try increasing automation rate or reducing agent cost. Even partial automation of <strong>' + hours + ' hours/week</strong> adds up over time.';
+            } else if (roi > 1000) {
+                insightEl.innerHTML = '🚀 At <strong>' + Math.round(roi).toLocaleString() + '% ROI</strong>, this is a no-brainer. You'd free up <strong>' + weeksFree + ' work weeks per year</strong> — that's ' + Math.round(yearlyHoursSaved).toLocaleString() + ' hours you could spend on high-value strategic work instead of repetitive tasks.';
+            } else if (roi > 200) {
+                insightEl.innerHTML = '✅ Strong ROI at <strong>' + Math.round(roi).toLocaleString() + '%</strong>. You'd recover <strong>' + Math.round(monthlyHoursSaved) + ' hours every month</strong> and net <strong>$' + Math.round(annualSavings).toLocaleString() + '/year</strong> in savings. The payback period is just <strong>' + paybackText + '</strong>.';
+            } else {
+                insightEl.innerHTML = '📊 Moderate ROI at <strong>' + Math.round(roi).toLocaleString() + '%</strong>. You'd still save <strong>' + Math.round(monthlyHoursSaved) + ' hours/month</strong>. Consider whether the time freed enables higher-value work — the real ROI often exceeds the calculator.';
+            }
+        }
+
+        // Initial calculation
+        calculate();
+    </script>
+</body>
+</html>
